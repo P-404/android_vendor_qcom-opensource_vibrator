@@ -62,7 +62,11 @@ private:
     std::shared_ptr<VibratorSelector> mVibSelector;
 public:
     VibratorPrivate() {
+#ifdef USE_LIBPALCLIENT
         mSupportCL = mVibratorOL.mSupportVISense && VibratorCL::isSoCSupported();
+#else
+        mSupportCL = false;
+#endif
         mVibSelector = nullptr;
         mSelectedVibrator = &mVibratorOL;
         int32_t ret;
